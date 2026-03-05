@@ -15,7 +15,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/v-file-preview.js",
       "require": "./dist/v-file-preview.cjs"
-    }
+    },
+    "./dist/style.css": "./dist/style.css"
   },
   "files": [
     "dist",
