@@ -8,6 +8,8 @@
   "main": "dist/v-file-preview.js",
   "module": "dist/v-file-preview.js",
   "types": "dist/index.d.ts",
+  "repository": "https://github.com/safdar-azeem/v-file-preview",
+  "homepage": "https://v-file-preview.vercel.app",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
