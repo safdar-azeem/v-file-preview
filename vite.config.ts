@@ -45,7 +45,7 @@ export default defineConfig({
 				'@codemirror/lang-javascript',
 				'@codemirror/lang-json',
 				'@codemirror/lang-html',
-				'lucide-vue-next',
+				'@lucide/vue',
 				'@vueuse/core',
 			],
 			output: {
