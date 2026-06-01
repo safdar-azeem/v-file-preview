@@ -137,6 +137,25 @@ const handleZoomOut = () => {
 	renderPage(currentPage.value)
 }
 
+const handleResetZoom = () => {
+	if (!containerRef.value || !unscaledWidth.value) return
+
+	if (scale.value === 1.0) {
+		const containerWidth = containerRef.value.clientWidth
+		if (containerWidth > 0) {
+			scale.value = (containerWidth - 48) / unscaledWidth.value
+			isAutoFit.value = true
+		}
+	} else {
+		scale.value = 1.0
+		isAutoFit.value = false
+	}
+
+	if (!loading.value) {
+		renderPage(currentPage.value)
+	}
+}
+
 const handleResize = useDebounceFn((entries: any[]) => {
 	if (!isAutoFit.value || !unscaledWidth.value || !pdfDoc.value) return
 
@@ -255,9 +274,12 @@ onBeforeUnmount(() => {
 					title="Zoom Out">
 					<ZoomOut :size="18" />
 				</button>
-				<span class="zoom-indicator"
-					>{{ Math.round(scale * 100) }}%</span
-				>
+				<button
+					@click="handleResetZoom"
+					class="zoom-indicator"
+					title="Toggle 100% / Fit Width">
+					{{ Math.round(scale * 100) }}%
+				</button>
 				<button
 					@click="handleZoomIn"
 					class="toolbar-btn"
@@ -294,9 +316,7 @@ onBeforeUnmount(() => {
 			@contextmenu="handleContextMenu">
 			<div
 				v-if="loading"
-				class="pdf-loader">
-				Loading PDF...
-			</div>
+				class="pdf-loader"></div>
 			<canvas
 				ref="canvasRef"
 				class="pdf-canvas"
@@ -360,8 +380,7 @@ onBeforeUnmount(() => {
 	cursor: not-allowed;
 }
 
-.page-indicator,
-.zoom-indicator {
+.page-indicator {
 	font-size: 14px;
 	font-weight: 500;
 	min-width: 60px;
@@ -369,11 +388,32 @@ onBeforeUnmount(() => {
 	user-select: none;
 }
 
+.zoom-indicator {
+	font-size: 14px;
+	font-weight: 500;
+	min-width: 60px;
+	text-align: center;
+	user-select: none;
+	background: transparent;
+	border: none;
+	color: #4b5563;
+	cursor: pointer;
+	border-radius: 6px;
+	padding: 6px 8px;
+	transition: background-color 0.2s;
+}
+
+.zoom-indicator:hover {
+	background-color: #f3f4f6;
+	color: #111827;
+}
+
 .pdf-canvas-wrapper {
 	flex: 1;
 	overflow: auto;
 	padding: 24px;
 	text-align: center;
+	position: relative;
 }
 
 .pdf-canvas {
@@ -384,6 +424,7 @@ onBeforeUnmount(() => {
 	border-radius: 4px;
 	margin: 0 auto;
 	display: block;
+	min-width: 100%;
 }
 
 .pdf-canvas.no-select {
@@ -399,8 +440,20 @@ onBeforeUnmount(() => {
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	color: #6b7280;
-	font-size: 14px;
-	font-weight: 500;
+	width: 32px;
+	height: 32px;
+	border: 3px solid #e5e7eb;
+	border-top-color: #6b7280;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	from {
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+	to {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
 }
 </style>
