@@ -10,7 +10,7 @@ import {
 	ChevronRight,
 	Maximize,
 	Minimize,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { useResizeObserver, useDebounceFn } from '@vueuse/core'
 import type { VFileViewerProps } from '../../types'
 
