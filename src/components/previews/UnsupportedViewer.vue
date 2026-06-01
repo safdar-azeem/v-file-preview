@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileQuestion } from 'lucide-vue-next'
+import { FileQuestion } from '@lucide/vue'
 import type { VFileViewerProps } from '../../types'
 import { getFileExtension } from '../../utils/file'
 import { computed, onMounted } from 'vue'
