@@ -10,7 +10,8 @@ export function getFileExtension(file?: File | Blob | null, url?: string | null,
   }
   if (url) {
     try {
-      const urlObj = new URL(url, window.location.origin)
+      const baseUrl = typeof window === 'undefined' ? 'http://localhost' : window.location.origin
+      const urlObj = new URL(url, baseUrl)
       const pathname = decodeURIComponent(urlObj.pathname)
       return extractExtension(pathname)
     } catch {
