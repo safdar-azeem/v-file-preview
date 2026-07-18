@@ -13,6 +13,7 @@ Preview **PDFs, Word documents, Excel spreadsheets, images, videos, audio, and c
 - ⚡ **KeepAlive caching** — Switching between files doesn't re-render previously loaded previews.
 - 🧩 **Vue 3 plugin** — Register globally or import the component locally.
 - 📦 **TypeScript** — Full type definitions included out of the box.
+- 🖥️ **SSR-safe entry** — Preview engines load only after browser mount, with stable server fallback markup.
 
 ---
 
